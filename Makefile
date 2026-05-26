@@ -1,16 +1,27 @@
-build:
-	docker compose up --build
+COMPOSE=docker compose
+COMPOSE_FILE = ./srcs/docker-compose.yml
+DOCKER = $(COMPOSE) -f $(COMPOSE_FILE)
 
-start:
-	docker compose up
+build:
+# 	mkdir -p ~/data/wp_data
+# 	mkdir -p ~/data/db_data
+	$(DOCKER) up --build
+
+kill:
+	$(DOCKER) kill
+
+down:
+	$(DOCKER) down
 
 clean:
-	docker compose down
+	$(DOCKER) down -v
 
 fclean:
-	docker compose down -v
+# 	rm -r ~/data/wp_data
+# 	rm -r ~/data/db_data
+	docker system prune -af
 
-fbuild:
-	docker compose down -v
-	docker compose build --no-cache
-	docker compose up
+rebuild:
+	$(DOCKER) down -v
+	$(DOCKER) build --no-cache
+	$(DOCKER) up
