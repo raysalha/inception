@@ -6,16 +6,11 @@ RUN apt-get update && apt-get install -y \
     apache2 \
     && rm -rf /var/lib/apt/lists/*
 
-# Enable useful modules (optional but standard)
-# RUN a2enmod headers rewrite
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
-# Replace default site config
-# COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
-
-# Static content
 WORKDIR /var/www/html
 COPY ./html /var/www/html
 
 EXPOSE 80
 
-CMD ["apachectl", "-D", "FOREGROUND"]
+CMD ["sh", "-c", ". /etc/apache2/envvars && mkdir -p \"$APACHE_RUN_DIR\" \"$APACHE_LOCK_DIR\" \"$APACHE_LOG_DIR\" && exec apache2 -D FOREGROUND"]

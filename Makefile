@@ -1,6 +1,4 @@
-COMPOSE=docker compose
-COMPOSE_FILE = ./srcs/docker-compose.yml
-DOCKER = $(COMPOSE) -f $(COMPOSE_FILE)
+DOCKER = docker compose -f ./srcs/docker-compose.yml
 
 build:
 # 	mkdir -p ~/data/wp_data
@@ -25,3 +23,7 @@ rebuild:
 	$(DOCKER) down -v
 	$(DOCKER) build --no-cache
 	$(DOCKER) up
+
+start: build
+stop: down
+restart: clean build
