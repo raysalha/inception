@@ -88,7 +88,14 @@ services:
   static:
     build: ./requirements/bonus/static
     ports:
-      - "8080:80"
+      - "80:80"
+    networks:
+      - backend
+
+  cadvisor:
+    build: ./requirements/bonus/cadvisor
+    ports:
+      - "8080:8080"
     networks:
       - backend
 
