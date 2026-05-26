@@ -1,0 +1,10 @@
+.env
+secrets/
+
+# TODO:
+# readme, userdoc, devdoc
+# redis
+# ftp
+# html
+# adminer
+# minecraft server
