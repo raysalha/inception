@@ -4,7 +4,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y \
     php-fpm php-mysql php-curl php-gd \
-    php-mbstring php-xml php-zip \
+    php-mbstring php-xml php-zip php-redis \
     curl unzip mariadb-client \
     && rm -rf /var/lib/apt/lists/*
 

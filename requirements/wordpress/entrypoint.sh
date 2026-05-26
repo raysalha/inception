@@ -4,6 +4,7 @@ set -e
 echo "Waiting for MariaDB..."
 
 sleep 2
+DB_PASSWORD=$(cat "$DB_PASSWORD_FILE")
 until mysql -h"$DB_HOST" -u"$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" -e "SELECT 1;" >/dev/null 2>&1; do
     echo "Still waiting ..."
     sleep 2
@@ -21,7 +22,7 @@ chown www-data:www-data /var/www/html/wp-config.php
 
 if ! wp core is-installed --allow-root; then
     echo "Installing WordPress..."
-
+    WP_ADMIN_PASSWORD=$(cat "$WP_ADMIN_PASSWORD_FILE")
     wp core install \
         --allow-root \
         --url="${WP_URL}" \
@@ -31,13 +32,17 @@ if ! wp core is-installed --allow-root; then
         --admin_email="${WP_ADMIN_EMAIL}"
 
     echo "Creating additional user..."
-
+    WP_USER_PASSWORD=$(cat "$WP_USER_PASSWORD_FILE")
     wp user create \
         "${WP_USER}" \
         "${WP_USER_EMAIL}" \
         --role=editor \
         --user_pass="${WP_USER_PASSWORD}" \
         --allow-root
+
+    echo "Installing Redis plugin..."
+    wp plugin install redis-cache --activate --allow-root
+    wp redis enable --allow-root
 
     echo "WordPress setup complete."
 fi

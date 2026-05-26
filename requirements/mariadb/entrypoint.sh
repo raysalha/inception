@@ -2,6 +2,8 @@
 set -e
 
 SOCKET="/run/mysqld/mysqld.sock"
+DB_PASSWORD=$(cat "$DB_PASSWORD_FILE")
+DB_ROOT_PASSWORD=$(cat "$DB_ROOT_PASSWORD_FILE")
 
 mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld /var/lib/mysql
