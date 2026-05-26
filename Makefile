@@ -16,7 +16,7 @@ down:
 clean:
 	$(DOCKER) down -v
 
-fclean:
+fclean: clean
 # 	rm -r ~/data/wp_data
 # 	rm -r ~/data/db_data
 	docker system prune -af
