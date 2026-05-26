@@ -78,6 +78,20 @@ services:
     secrets:
       - ftp_pass
 
+  adminer:
+    build: ./requirements/bonus/adminer
+    depends_on:
+      - mariadb
+    networks:
+      - backend
+
+  static:
+    build: ./requirements/bonus/static
+    ports:
+      - "8080:80"
+    networks:
+      - backend
+
 volumes:
   wp_data:
   db_data:
