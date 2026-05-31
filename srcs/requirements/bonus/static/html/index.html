@@ -1,1 +1,163 @@
-<center><h1>lol</h1></center>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML is 4 noob</title>
+    <link rel="shortcut icon" type="image/png" href="img/favicon.png">
+  </head>
+  <body>
+    <header>
+      <nav class="nav-bar">
+        <a href="#" class="nav-button">
+          <div class="menu-btn">
+            <div class="menu-btn_burger"></div>
+          </div>
+        </a>
+        <ul>
+          <li class="logo"><a href="#"><img src="img/header.png" alt="header"></a></li>
+          <li class="logo">Nameless Corporation</li>
+          <ul class="items">
+            <li class="links"><a href="#">About</a></li>
+            <li class="links"><a href="#">Services</a></li>
+            <li class="links"><a href="mailto:no-reply@google.com" target="_blank">E-mail</a></li>
+            <li class="links"><a href="#"><button class="buy-btn"><h1>Buy ForkPro</h1></button></a></li>
+            <li class="links"><img class="btn-toggle" src="img/dark.png" alt="darkmode"></li>
+          </ul>
+        </ul>
+      </nav>
+    </header>
+    <center>
+      <h1 class="title">We make forks</h1>
+      <video autoplay muted loop class="fork">
+        <source src="vid/applefork.mp4" type="video/mp4">
+      </video>
+      <h1 class="title2"><em>Totally Real Sponsors</em></h1>
+      <div class="box">
+        <a class="a" href="https://google.com">
+          <img class="img" src="img/google.png" alt="google">
+        </a>
+        <a class="a" href="https://facebook.com">
+          <img class="img" src="img/facebook.png" alt="facebook">
+        </a>
+        <a class="a" href="https://microsoft.com">
+          <img class="img" src="img/microsoft.png" alt="microsoft">
+        </a>
+        <a class="a" href="https://github.com">
+          <img class="img" src="img/github.png" alt="github">
+        </a>
+        <a class="a" href="https://reddit.com">
+          <img class="img" src="img/reddit.png" alt="reddit">
+        </a>
+        <a class="a" href="https://discord.com">
+          <img class="img" src="img/discord.png" alt="discord">
+        </a>
+      </div>
+    </center>
+    <footer>
+      <center>&copy; copywrongs</center>
+      <center><p>All rights reserved do not distribute or something lol</p></center>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const navButton = document.getElementsByClassName('nav-button')[0]
+  const items = document.getElementsByClassName('items')[0]
+
+  navButton.addEventListener('click', () => {
+      items.classList.toggle('active')
+  });
+
+  const menuBtn = document.querySelector('.menu-btn');
+  let menuOpen = false;
+  menuBtn.addEventListener('click', () => {
+    if(!menuOpen) {
+      menuBtn.classList.add('open');
+      menuOpen = true;
+    } else {
+      menuBtn.classList.remove('open');
+      menuOpen = false;
+    }
+  });
+
+  const btn = document.querySelector(".btn-toggle");
+  const currentTheme = localStorage.getItem("theme");
+
+  if (currentTheme == "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  btn.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+
+    let theme = "light";
+    if (document.body.classList.contains("dark-mode")) {
+      theme = "dark";
+    }
+    localStorage.setItem("theme", theme);
+  });
+</script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+* { margin: 0; padding: 0; text-decoration: none; box-sizing: border-box; font-family: "Montserrat", sans-serif; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: #000; }
+footer { background-color: #000; position: relative; height: 150; margin-top: -150; clear: both; padding: 50px; color: #fff; margin-top: auto; }
+footer p { margin: 10px; color: #555; }
+p { margin: 10px; }
+.buy-btn { padding: 9px 25px; background-color: rgb(255, 202, 24); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease 0s; }
+.buy-btn:hover { background-color: rgb(255, 242, 0); }
+.buy-fork { padding: 9px 25px; background-color: rgb(0, 202, 24); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease 0s; }
+.buy-fork:hover { background-color: rgb(0, 252, 0); }
+.fork { width: 100%; }
+.img { width: 10%; margin: 3%; border-radius: 50%; transition: all 0.3s ease 0s; }
+.img:hover { border-radius: 5%; }
+.title { margin: 30px; font-size: 60px; }
+.title2 { margin: 30px; font-size: 40px; text-decoration: underline; }
+
+/* RESPONSIVITY */
+@media (max-width: 720px) {
+  .img { width: 128px; }
+}
+
+nav { background: #000; padding: 5px 40px; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+nav ul li { padding: 15px 0; cursor: pointer; }
+nav ul ul li.links { position: relative; width: auto; margin: 0 16px; text-align: center; order: 3; }
+nav ul ul li.links:after { position: absolute; content: ""; left: 0; bottom: 5px; height: 2px; width: 100%; background: #33ffff; opacity: 0; transition: all 0.2s linear; }
+nav ul ul li.links button a { color: #000; }
+nav ul ul li.links:hover:after { opacity: 1; bottom: 8px; }
+nav ul li.logo { flex: 1; color: #fff; font-size: 23px; font-weight: 600; cursor: default; user-select: none; }
+nav ul li a { color: #fff; font-size: 18px; text-decoration: none; transition: 0.4s; }
+nav ul li:hover a { color: #33ffff; }
+nav ul li i { font-size: 23px; }
+
+.nav-button { position: absolute; top: 1.3rem; right: 2.8rem; display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; }
+.bar { height: 3px; width: 100%; background-color: #fff; border-radius: 10px; }
+
+/* MENU-BUTTON-BURGER */
+.menu-btn { position: relative; display: flex; justify-content: center; align-items: center; width: 80px; height: 80px; cursor: pointer; transition: all 0.5s ease-in-out; }
+.menu-btn_burger { width: 50px; height: 6px; background: #fff; border-radius: 5px; transition: all 0.5s ease-in-out; }
+.menu-btn_burger::before,
+.menu-btn_burger::after { content: ""; position: absolute; width: 50px; height: 6px; background: #fff; border-radius: 5px; transition: all 0.5s ease-in-out; }
+.menu-btn_burger::before { transform: translateY(-16px); }
+.menu-btn_burger::after { transform: translateY(16px); }
+
+/* ANIMATION */
+.menu-btn.open .menu-btn_burger { transform: translateX(-50px); background: transparent; box-shadow: none; }
+.menu-btn.open .menu-btn_burger::before { transform: rotate(45deg) translate(35px, -35px); }
+.menu-btn.open .menu-btn_burger::after { transform: rotate(-45deg) translate(35px, 35px); }
+
+/* RESPONSIVE */
+@media (max-width: 1080px) {
+  .nav-button { display: flex; }
+  .items { display: none; }
+  .nav-bar { flex-direction: column; align-items: flex-start; }
+  nav ul { flex-direction: column; }
+  .items.active { display: flex; }
+}
+
+body.dark-mode { min-height: 100vh; display: flex; flex-direction: column; background: #111; color: #fff; }
+</style>

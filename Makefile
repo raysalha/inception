@@ -1,8 +1,8 @@
 DOCKER = docker compose -f ./srcs/docker-compose.yml
 
 build:
-# 	mkdir -p ~/data/wp_data
-# 	mkdir -p ~/data/db_data
+	mkdir -p ~/data/wp_data
+	mkdir -p ~/data/db_data
 	$(DOCKER) up --build
 
 kill:
